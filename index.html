@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>판교2리 감자상회 | 감자톡 (@gamja.talk)</title>
+  <meta name="description" content="입사 4개월, 우리 팀이 사라졌다 — 회색 사무실 속 노란 신입의 직장인 실화 툰 · 교보문고 전자책 · 감자상회 공식 링크" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="판교2리 감자상회 | 감자톡 (@gamja.talk)" />
+  <meta property="og:description" content="입사 4개월, 우리 팀이 사라졌다 · 직장인 실화 감자툰 & 교보문고 전자책" />
+  <meta property="og:image" content="https://gamja.talk.jyzen.com/assets/ebook_cover.jpg" />
+  <meta property="og:url" content="https://gamja.talk.jyzen.com/" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --bg-outer: #f2ebe0;
+      --bg-cream: #f8eedc;
+      --card-dark: #5b5451;
+      --card-dark-hover: #4e4744;
+      --ink: #2b231e;
+      --ink-muted: #70665f;
+      --accent-red: #e04432;
+      --accent-yellow: #ffe26c;
+      --white: #ffffff;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg-outer);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      line-height: 1.45;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      background: var(--bg-cream);
+      box-shadow: 0 12px 40px rgba(43, 35, 30, 0.08);
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* 상단 순백 히어로 배너 (헬로버티 스타일) */
+    .hero {
+      position: relative;
+      background: var(--white);
+      padding: 18px 16px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-bottom: 1px solid rgba(91, 84, 81, 0.07);
+    }
+
+    .hero-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(43, 35, 30, 0.06);
+    }
+
+    .hero-img {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    /* 프로필 타이틀 영역 */
+    .profile {
+      text-align: center;
+      padding: 22px 20px 18px;
+    }
+
+    .profile-name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .profile-sub {
+      margin-top: 6px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .collab-btn {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(43, 35, 30, 0.08);
+      background: var(--white);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(43, 35, 30, 0.06);
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+
+    .collab-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(43, 35, 30, 0.1);
+    }
+
+    /* 메인 콘텐츠 스택 */
+    .stack {
+      padding: 0 18px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    /* 섹션 1: 전자책 가로 스크롤 쇼케이스 카드 */
+    .showcase-card {
+      background: var(--card-dark);
+      border-radius: var(--radius-lg);
+      padding: 16px 14px 18px;
+      color: var(--white);
+      box-shadow: 0 6px 18px rgba(43, 35, 30, 0.10);
+    }
+
+    .showcase-scroll {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .showcase-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .book-item {
+      flex: 0 0 216px;
+      width: 216px;
+      scroll-snap-align: start;
+      text-decoration: none;
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .book-thumb-wrap {
+      position: relative;
+      width: 216px;
+      height: 216px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #fff9ee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+    }
+
+    .book-thumb-wrap.kyobo {
+      background: linear-gradient(145deg, #fff4df 0%, #ffe6b3 100%);
+    }
+
+    .book-thumb-wrap.sam {
+      background: linear-gradient(145deg, #eef4ff 0%, #d8e7ff 100%);
+    }
+
+    .book-thumb-wrap.soon {
+      background: linear-gradient(145deg, #f3f2ef 0%, #e4e1db 100%);
+    }
+
+    .book-cover {
+      max-height: 178px;
+      max-width: 178px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 6px;
+      box-shadow: 0 8px 18px rgba(43, 35, 30, 0.22);
+      transition: transform 0.2s ease;
+    }
+
+    .book-item:hover .book-cover {
+      transform: scale(1.03);
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .badge-red {
+      background: var(--accent-red);
+      color: var(--white);
+    }
+
+    .badge-blue {
+      background: #2f5fb8;
+      color: var(--white);
+    }
+
+    .badge-grey {
+      background: #6d6864;
+      color: var(--white);
+    }
+
+    .book-title {
+      margin-top: 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.38;
+      word-break: keep-all;
+    }
+
+    .book-meta {
+      margin-top: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent-yellow);
+    }
+
+    .book-meta.muted {
+      color: #d6cfc9;
+    }
+
+    /* 섹션 2: 캐릭터 썸네일 링크 바 (헬로버티 버튼 스타일) */
+    .link-bar {
+      background: var(--card-dark);
+      border-radius: var(--radius-lg);
+      padding: 10px 16px 10px 11px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--white);
+      border: none;
+      width: 100%;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(43, 35, 30, 0.08);
+      transition: background 0.15s ease, transform 0.12s ease;
+      text-align: left;
+    }
+
+    .link-bar:hover {
+      background: var(--card-dark-hover);
+      transform: translateY(-1px);
+    }
+
+    .char-thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 13px;
+      background: var(--white);
+      flex-shrink: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px;
+    }
+
+    .char-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .link-bar-body {
+      flex: 1;
+      text-align: center;
+      padding-right: 12px;
+    }
+
+    .link-bar-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .link-bar-sub {
+      margin-top: 2px;
+      font-size: 12px;
+      color: #dfd8d2;
+    }
+
+    /* 섹션 3: 하단 미리보기 카드 (헬로버티 다운로드 박스 스타일) */
+    .preview-card {
+      background: var(--card-dark);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px 16px;
+      text-align: center;
+      color: var(--white);
+      box-shadow: 0 6px 16px rgba(43, 35, 30, 0.09);
+    }
+
+    .preview-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 13px;
+    }
+
+    .preview-cta {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 13px;
+      border: none;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .preview-cta:hover {
+      background: #fffcf5;
+      transform: translateY(-1px);
+    }
+
+    /* 푸터 */
+    .footer {
+      text-align: center;
+      padding: 12px 16px 28px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .footer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink-muted);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* 모달 공통 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 22, 18, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 400px;
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      animation: popIn 0.18s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-head {
+      padding: 15px 18px;
+      border-bottom: 1px solid #eeeae4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h3 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .modal-close {
+      border: none;
+      background: #f4f1ec;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .modal-body {
+      padding: 18px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .modal-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: none;
+      font-size: 14.5px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .modal-btn.primary {
+      background: var(--ink);
+      color: var(--accent-yellow);
+    }
+
+    .modal-btn.red {
+      background: var(--accent-red);
+      color: var(--white);
+    }
+
+    .modal-btn.soft {
+      background: #f4f0e8;
+      color: var(--ink);
+    }
+
+    /* 1화 미리보기 슬라이더 */
+    .viewer-img-wrap {
+      width: 100%;
+      background: #faf9f6;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #ebe7e0;
+    }
+
+    .viewer-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .viewer-nav {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .viewer-nav button {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid #dfd9d0;
+      background: var(--white);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .viewer-nav button:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .viewer-count {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    /* 토스트 */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(43, 35, 30, 0.92);
+      color: var(--white);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 200;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <!-- 상단 히어로 배너 (헬로버티 감성) -->
+    <header class="hero">
+      <div class="hero-top">
+        <button class="icon-btn" id="shareBtn" aria-label="링크 공유하기" title="링크 복사">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+            <polyline points="16 6 12 2 8 6"/>
+            <line x1="12" y1="2" x2="12" y2="15"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="noticeBtn" aria-label="소식 알림" title="업데이트 소식">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </button>
+      </div>
+      <img class="hero-img" src="assets/hero_office.png" alt="판교2리 감자상회 사무실 캐릭터 배너" />
+    </header>
+
+    <!-- 프로필 영역 -->
+    <section class="profile">
+      <h1 class="profile-name">판교2리 감자상회</h1>
+      <p class="profile-sub">@gamja.talk · 회색 사무실 속 노란 신입의 직장인 실화 툰</p>
+      <button class="collab-btn" id="collabBtn" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+        </svg>
+        협업 제안 · 문의
+      </button>
+    </section>
+
+    <!-- 메인 카드 스택 -->
+    <div class="stack">
+      <!-- 1. 전자책 쇼케이스 (가로 스와이프 카드) -->
+      <section class="showcase-card" aria-label="전자책 판매처">
+        <div class="showcase-scroll">
+          <a class="book-item" href="https://ebook-product.kyobobook.co.kr/ebook/E000014020109" target="_blank" rel="noopener noreferrer">
+            <div class="book-thumb-wrap kyobo">
+              <span class="badge badge-red">교보문고 오픈</span>
+              <img class="book-cover" src="assets/ebook_cover.jpg" alt="입사 4개월, 우리 팀이 사라졌다 전자책 표지" />
+            </div>
+            <div class="book-title">[전자책] 입사 4개월,<br/>우리 팀이 사라졌다</div>
+            <div class="book-meta">교보문고 eBook 보러가기 →</div>
+          </a>
+
+          <a class="book-item" href="https://ebook-product.kyobobook.co.kr/sam/E000014020109" target="_blank" rel="noopener noreferrer">
+            <div class="book-thumb-wrap sam">
+              <span class="badge badge-blue">교보 sam</span>
+              <img class="book-cover" src="assets/ebook_cover.jpg" alt="입사 4개월, 우리 팀이 사라졌다 교보 sam" />
+            </div>
+            <div class="book-title">[구독] 1인 SCM 3년<br/>리얼 생존 에세이</div>
+            <div class="book-meta">교보 sam에서 바로 읽기 →</div>
+          </a>
+
+          <div class="book-item" role="button" tabindex="0" id="soonCard">
+            <div class="book-thumb-wrap soon">
+              <span class="badge badge-grey">순차 오픈</span>
+              <img class="book-cover" src="assets/ebook_cover.jpg" alt="예스24 알라딘 밀리의서재 순차 오픈 예정" />
+            </div>
+            <div class="book-title">예스24 · 알라딘 ·<br/>밀리의서재 오픈 예정</div>
+            <div class="book-meta muted">유페이퍼 유통 순차 반영 중</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 인스타그램 감자툰 -->
+      <a class="link-bar" href="https://www.instagram.com/gamja.talk/" target="_blank" rel="noopener noreferrer">
+        <div class="char-thumb">
+          <img src="assets/icon_potato.png" alt="주인공 감자" />
+        </div>
+        <div class="link-bar-body">
+          <div class="link-bar-title">인스타 감자툰 보러가기</div>
+          <div class="link-bar-sub">@gamja.talk · 직장인 실화 툰 연재</div>
+        </div>
+      </a>
+
+      <!-- 3. 직장인 사연 제보 -->
+      <button class="link-bar" id="storyBtn" type="button">
+        <div class="char-thumb">
+          <img src="assets/icon_nam.png" alt="남 대리" />
+        </div>
+        <div class="link-bar-body">
+          <div class="link-bar-title">사연을 보내주시면 툰으로 그려드려요</div>
+          <div class="link-bar-sub">감자톡 사연툰 · 익명 보장 제보</div>
+        </div>
+      </button>
+
+      <!-- 4. 카카오 미니 이모티콘 현황 -->
+      <button class="link-bar" id="emoBtn" type="button">
+        <div class="char-thumb">
+          <img src="assets/icon_kim.png" alt="김 부장" />
+        </div>
+        <div class="link-bar-body">
+          <div class="link-bar-title">감자상회 만능 감자 42종 (카카오 미니)</div>
+          <div class="link-bar-sub">현재 카카오 이모티콘 스튜디오 심사중</div>
+        </div>
+      </button>
+
+      <!-- 5. 1화 미리보기 카드 (헬로버티 하단 미리보기 스타일) -->
+      <section class="preview-card">
+        <div class="preview-title">[1화 미리보기] 입사 4개월, 우리 팀이 사라졌다</div>
+        <button class="preview-cta" id="previewBtn" type="button">
+          1화 미리보기
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <a class="footer-pill" href="https://www.instagram.com/gamja.talk/" target="_blank" rel="noopener noreferrer">
+        © 판교2리 감자상회 · gamja.talk.jyzen.com
+      </a>
+    </footer>
+  </main>
+
+  <!-- 1화 미리보기 모달 -->
+  <div class="modal-backdrop" id="previewModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>감자툰 1화 미리보기 (1~5컷)</h3>
+        <button class="modal-close" data-close="previewModal" aria-label="닫기">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="viewer-img-wrap">
+          <img id="viewerImg" src="assets/preview_01.jpg" alt="감자툰 1화 미리보기" />
+        </div>
+        <div class="viewer-nav">
+          <button id="prevSlide" type="button">← 이전 컷</button>
+          <span class="viewer-count" id="slideCount">1 / 5</span>
+          <button id="nextSlide" type="button">다음 컷 →</button>
+        </div>
+        <a class="modal-btn red" href="https://ebook-product.kyobobook.co.kr/ebook/E000014020109" target="_blank" rel="noopener noreferrer">
+          교보문고에서 전자책 전체 보기 →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 협업 제안 / 사연 제보 모달 -->
+  <div class="modal-backdrop" id="contactModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="contactModalTitle">협업 제안 · 문의</h3>
+        <button class="modal-close" data-close="contactModal" aria-label="닫기">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="contactModalDesc" style="line-height: 1.6; color: #5b5451;">
+          브랜드 협업·콘텐츠 제휴·직장인 사연 제보는 인스타그램 DM으로 편하게 보내주세요. 모든 사연은 철저히 익명·각색 처리됩니다.
+        </p>
+        <a class="modal-btn primary" href="https://www.instagram.com/gamja.talk/" target="_blank" rel="noopener noreferrer">
+          인스타그램 @gamja.talk DM 보내기
+        </a>
+        <button class="modal-btn soft" id="copyHandleBtn" type="button">
+          아이디(@gamja.talk) 복사하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const toastEl = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    // 공유 버튼
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const url = window.location.href;
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: "판교2리 감자상회 | 감자톡", url });
+          return;
+        }
+      } catch (_) {}
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast("페이지 링크가 복사되었습니다");
+      } catch (_) {
+        showToast("주소창의 링크를 복사해 공유해 주세요");
+      }
+    });
+
+    // 알림 버튼
+    document.getElementById("noticeBtn").addEventListener("click", () => {
+      showToast("교보문고 전자책 오픈 완료 · 감자툰 1화 곧 발행!");
+    });
+
+    // 순차 오픈 카드
+    document.getElementById("soonCard").addEventListener("click", () => {
+      showToast("현재 교보문고에서 먼저 만나보실 수 있습니다!");
+    });
+
+    // 이모티콘 버튼
+    document.getElementById("emoBtn").addEventListener("click", () => {
+      showToast("카카오 미니 이모티콘 42종 심사 중입니다 (승인 후 오픈!)");
+    });
+
+    // 모달 제어
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add("open");
+      el.setAttribute("aria-hidden", "false");
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove("open");
+      el.setAttribute("aria-hidden", "true");
+    }
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.close));
+    });
+    document.querySelectorAll(".modal-backdrop").forEach((bg) => {
+      bg.addEventListener("click", (e) => {
+        if (e.target === bg) closeModal(bg.id);
+      });
+    });
+
+    // 협업 제안 / 사연 제보
+    document.getElementById("collabBtn").addEventListener("click", () => {
+      document.getElementById("contactModalTitle").textContent = "협업 제안 · 문의";
+      document.getElementById("contactModalDesc").textContent =
+        "브랜드 콜라보·출판·콘텐츠 협업 문의는 인스타그램 @gamja.talk DM으로 보내주시면 빠르게 확인 후 답변드립니다.";
+      openModal("contactModal");
+    });
+
+    document.getElementById("storyBtn").addEventListener("click", () => {
+      document.getElementById("contactModalTitle").textContent = "감자톡 사연툰 익명 제보";
+      document.getElementById("contactModalDesc").textContent =
+        "회사에서 겪은 황당하거나 짠내나는 실화를 @gamja.talk DM으로 보내주세요. 회사명·실명·부서명은 100% 가명 각색해 감자툰으로 그려드립니다.";
+      openModal("contactModal");
+    });
+
+    document.getElementById("copyHandleBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("@gamja.talk");
+        showToast("@gamja.talk 복사 완료!");
+      } catch (_) {
+        showToast("@gamja.talk");
+      }
+    });
+
+    // 1화 미리보기 슬라이더
+    const slides = [
+      "assets/preview_01.jpg",
+      "assets/preview_02.jpg",
+      "assets/preview_03.jpg",
+      "assets/preview_04.jpg",
+      "assets/preview_05.jpg"
+    ];
+    let curSlide = 0;
+    const viewerImg = document.getElementById("viewerImg");
+    const slideCount = document.getElementById("slideCount");
+    const prevBtn = document.getElementById("prevSlide");
+    const nextBtn = document.getElementById("nextSlide");
+
+    function renderSlide() {
+      viewerImg.src = slides[curSlide];
+      slideCount.textContent = `${curSlide + 1} / ${slides.length}`;
+      prevBtn.disabled = curSlide === 0;
+      nextBtn.disabled = curSlide === slides.length - 1;
+    }
+
+    document.getElementById("previewBtn").addEventListener("click", () => {
+      curSlide = 0;
+      renderSlide();
+      openModal("previewModal");
+    });
+    prevBtn.addEventListener("click", () => {
+      if (curSlide > 0) { curSlide--; renderSlide(); }
+    });
+    nextBtn.addEventListener("click", () => {
+      if (curSlide < slides.length - 1) { curSlide++; renderSlide(); }
+    });
+  </script>
+</body>
+</html>
